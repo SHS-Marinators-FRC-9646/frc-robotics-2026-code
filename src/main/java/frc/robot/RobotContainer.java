@@ -26,7 +26,8 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.commands.DriveToPose;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
-import frc.robot.subsystems.Vision;
+// import frc.robot.subsystems.Vision;
+import frc.robot.subsystems.VisionSubsystem;
 
 public class RobotContainer {
     private double MaxSpeed = .1 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -46,7 +47,8 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     /* Placeholder names: must match each Limelight's hostname set in its web UI. */
-    public final Vision vision = new Vision(drivetrain, "limelight-front", "limelight-back");
+    // public final Vision vision = new Vision(drivetrain, "limelight-front", "limelight-back");
+    public final VisionSubsystem visionDebug = new VisionSubsystem("limelight-front");
 
     private final AprilTagFieldLayout fieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
     /* Distance from the tag to the robot's center when aligned; must be at least half the bumper-to-bumper length. */
